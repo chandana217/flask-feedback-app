@@ -3,13 +3,21 @@ import config
 
 app = Flask(__name__)
 
+# Home Page
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+
+# About Page
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+
+# Feedback Page
 @app.route('/add', methods=['GET', 'POST'])
 def add_feedback():
-    """
-    This function handles the feedback form.
-    GET  -> Show the form page
-    POST -> Receive form data and process it
-    """
     if request.method == 'POST':
         name = request.form.get('name')
         message = request.form.get('message')

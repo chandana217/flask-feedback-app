@@ -2,8 +2,17 @@
 <html>
 <head>
     <title>My Flask App</title>
+
+    <!-- ✅ Correct CSS Link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+
+<nav style="background:#333; padding:10px;">
+    <a href="/" style="color:white; margin-right:15px;">Home</a>
+    <a href="/about" style="color:white; margin-right:15px;">About</a>
+    <a href="/add" style="color:white;">Feedback</a>
+</nav>
 
 {% block content %}
 {% endblock %}
